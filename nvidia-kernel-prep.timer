@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily check that the NVIDIA module matches every installed kernel
+
+[Timer]
+OnBootSec=2min
+OnCalendar=daily
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

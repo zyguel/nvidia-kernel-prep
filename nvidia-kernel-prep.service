@@ -1,0 +1,15 @@
+[Unit]
+Description=Keep the NVIDIA driver ready for every installed Fedora kernel
+Documentation=file:/usr/local/sbin/nvidia-kernel-prep
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/usr/local/sbin/nvidia-kernel-prep
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nvidia-kernel-prep
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=1800
+StandardOutput=append:/var/log/nvidia-kernel-prep.log
+StandardError=append:/var/log/nvidia-kernel-prep.log
